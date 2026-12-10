@@ -60,6 +60,20 @@ def _como_dict(valor) -> dict:
     return valor if isinstance(valor, dict) else {}
 
 
+def _sem_acento(txt: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", txt or "") if unicodedata.category(c) != "Mn").lower()
+
+
+def _categoria_canonica(cat: str) -> str:
+    """'modulo', 'modulos', 'potencia'... (app antigo) -> 'Módulos', 'Potência'..."""
+    alvo = _sem_acento(cat).strip().rstrip("s")
+    for nome in CATEGORIAS:
+        if _sem_acento(nome).rstrip("s") == alvo:
+            return nome
+    return cat
+
+
 def carregar_inventario(banco) -> dict:
     """Garante os campos mínimos mesmo em itens antigos, gravados pela versão anterior do app."""
     inv = {}
@@ -68,6 +82,7 @@ def carregar_inventario(banco) -> dict:
             continue
         item = dict(item, id=chave)
         item.setdefault("nome", chave)
+        item["categoria"] = _categoria_canonica(item.get("categoria", ""))
         if item.get("status") not in (ITEM_DISPONIVEL, ITEM_EMPRESTADO, ITEM_MANUTENCAO, ITEM_INDISPONIVEL):
             item["status"] = ITEM_DISPONIVEL
         inv[chave] = item
@@ -97,10 +112,11 @@ def pode_solicitar(item: dict, em_analise: dict) -> bool:
 
 def sincronizar_inventario(banco, itens_planilha: dict) -> dict:
     """
-    Junta o inventário da planilha com o do banco.
-    - Item novo: entra como veio da planilha.
-    - Item existente: atualiza nome/descrição/categoria/foto, mas MANTÉM o
-      status e o responsável do banco (para não desfazer empréstimos).
+    Junta o inventário gerado da planilha com o do banco.
+    - Item que não existe no banco: entra como veio.
+    - Item que já existe: o banco manda no NOME, no STATUS e em quem está com ele.
+      Só a categoria e a foto são atualizadas, e a descrição se estiver vazia.
+      "Com quem" é limpo nos itens disponíveis (o app antigo gravava "liotse").
     """
     atual = carregar_inventario(banco)
     novos, atualizados = 0, 0
@@ -109,12 +125,17 @@ def sincronizar_inventario(banco, itens_planilha: dict) -> dict:
         if id_item not in atual:
             campos[id_item] = item
             novos += 1
-        else:
-            mudou = {k: item[k] for k in ("nome", "descricao", "categoria", "imagem")
-                     if item.get(k) and item.get(k) != atual[id_item].get(k)}
-            for k, v in mudou.items():
-                campos[f"{id_item}/{k}"] = v
-            atualizados += bool(mudou)
+            continue
+        no_banco = atual[id_item]
+        mudou = {k: item[k] for k in ("categoria", "imagem")
+                 if item.get(k) and item[k] != no_banco.get(k)}
+        if item.get("descricao") and not no_banco.get("descricao"):
+            mudou["descricao"] = item["descricao"]
+        if no_banco.get("status") != ITEM_EMPRESTADO and no_banco.get("responsavel"):
+            mudou["responsavel"] = None
+        for k, v in mudou.items():
+            campos[f"{id_item}/{k}"] = v
+        atualizados += bool(mudou)
     if campos:
         banco.update("inventario", campos)
     return {"novos": novos, "atualizados": atualizados}

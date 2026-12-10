@@ -1,0 +1,412 @@
+{
+  "IOTM0": {
+    "id": "IOTM0",
+    "nome": "ESP32 Cam",
+    "descricao": "ESP32 Cam, sem motherboard",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM0.jpg"
+  },
+  "IOTM1": {
+    "id": "IOTM1",
+    "nome": "YP-05",
+    "descricao": "Conversor serial",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM1.jpg"
+  },
+  "IOTM2": {
+    "id": "IOTM2",
+    "nome": "ITC100",
+    "descricao": "Endpoint LORA",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM2.jpg"
+  },
+  "IOTM3": {
+    "id": "IOTM3",
+    "nome": "FRDM Freescale KL25Z",
+    "descricao": "3 un. Microcontrolador freescale",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM3.jpg"
+  },
+  "IOTM4": {
+    "id": "IOTM4",
+    "nome": "NIT 21 LI",
+    "descricao": "Endpoint LORA",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM4.jpg"
+  },
+  "IOTM5": {
+    "id": "IOTM5",
+    "nome": "Raspberry Pi 4 Computer n°1",
+    "descricao": "8gb",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM5.jpg"
+  },
+  "IOTM6": {
+    "id": "IOTM6",
+    "nome": "Raspberry Pi 4 Computer n°2",
+    "descricao": "8gb",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM6.jpg"
+  },
+  "IOTM7": {
+    "id": "IOTM7",
+    "nome": "Raspberry Pi 4 Computer n°3",
+    "descricao": "4gb",
+    "categoria": "Módulos",
+    "status": "emprestado",
+    "responsavel": "Leo",
+    "observacao": "",
+    "imagem": ""
+  },
+  "IOTM8": {
+    "id": "IOTM8",
+    "nome": "Raspberry Pi 5 n°4",
+    "descricao": "4Gb Ram",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM8.jpg"
+  },
+  "IOTM9": {
+    "id": "IOTM9",
+    "nome": "Raspberry Pi 5 n°5",
+    "descricao": "4Gb Ram",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM9.jpg"
+  },
+  "IOTM10": {
+    "id": "IOTM10",
+    "nome": "Raspberry Pi 4 Computer n°6",
+    "descricao": "8gb",
+    "categoria": "Módulos",
+    "status": "indisponivel",
+    "responsavel": "",
+    "observacao": "Conferir: a planilha marca este item como '(emprestada?)'",
+    "imagem": "IOTM10.jpg"
+  },
+  "IOTM11": {
+    "id": "IOTM11",
+    "nome": "Módulo Display n°1",
+    "descricao": "HDMI, 7\" , JRP7007",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM11.jpg"
+  },
+  "IOTM12": {
+    "id": "IOTM12",
+    "nome": "Módulo Display n°2",
+    "descricao": "HDMI, 7\" , JRP7007",
+    "categoria": "Módulos",
+    "status": "emprestado",
+    "responsavel": "Leo",
+    "observacao": "",
+    "imagem": "IOTM12.jpg"
+  },
+  "IOTPOT0": {
+    "id": "IOTPOT0",
+    "nome": "Step Down 6/24 ~ 5V 3A",
+    "descricao": "Conversor step down",
+    "categoria": "Potência",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTPOT0.jpg"
+  },
+  "IOTPOT1": {
+    "id": "IOTPOT1",
+    "nome": "Fonte End point",
+    "descricao": "6-9V 2A // 9-12  1,5A 110/240V",
+    "categoria": "Potência",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTPOT1.jpg"
+  },
+  "IOTPOT2": {
+    "id": "IOTPOT2",
+    "nome": "Fonte End point",
+    "descricao": "6-9V 2A // 9-12  1,5A 110/240V",
+    "categoria": "Potência",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTPOT2.jpg"
+  },
+  "IOTPOT3": {
+    "id": "IOTPOT3",
+    "nome": "Fonte Rasp",
+    "descricao": "Fonte USB C 5V DC 3A 100/240V",
+    "categoria": "Potência",
+    "status": "emprestado",
+    "responsavel": "Leo",
+    "observacao": "",
+    "imagem": "IOTPOT3.jpg"
+  },
+  "IOTPOT4": {
+    "id": "IOTPOT4",
+    "nome": "Fonte Rasp",
+    "descricao": "Fonte USB C 5V DC 3A 100/240V",
+    "categoria": "Potência",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTPOT4.jpg"
+  },
+  "IOTPOT5": {
+    "id": "IOTPOT5",
+    "nome": "Fonte Rasp",
+    "descricao": "Fonte USB C 5V DC 3A 100/240V",
+    "categoria": "Potência",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTPOT5.jpg"
+  },
+  "IOTPOT6": {
+    "id": "IOTPOT6",
+    "nome": "Fonte Rasp 5 n°1",
+    "descricao": "27W bi volt (padrao US)",
+    "categoria": "Potência",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTPOT6.jpg"
+  },
+  "IOTPOT7": {
+    "id": "IOTPOT7",
+    "nome": "Fonte Rasp 5 n°2",
+    "descricao": "27W bi volt (padrao US)",
+    "categoria": "Potência",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTPOT7.jpg"
+  },
+  "IOTP0": {
+    "id": "IOTP0",
+    "nome": "GY-NEO6MV2 + antena",
+    "descricao": "módulo para GPS",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP0.jpg"
+  },
+  "IOTP1": {
+    "id": "IOTP1",
+    "nome": "HDC1080",
+    "descricao": "sensor de temperatura e umidade",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP1.jpg"
+  },
+  "IOTP2": {
+    "id": "IOTP2",
+    "nome": "HDC1080",
+    "descricao": "sensor de temperatura e umidade",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP2.jpg"
+  },
+  "IOTP3": {
+    "id": "IOTP3",
+    "nome": "MPU-6050",
+    "descricao": "Acelerômetro e Giroscópio 3 Eixos",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP3.jpg"
+  },
+  "IOTP4": {
+    "id": "IOTP4",
+    "nome": "MPU-6051",
+    "descricao": "Acelerômetro e Giroscópio 3 Eixos",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP4.jpg"
+  },
+  "IOTP5": {
+    "id": "IOTP5",
+    "nome": "EM THW100",
+    "descricao": "sensor de temperatura e umidade",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP5.jpg"
+  },
+  "IOTP6": {
+    "id": "IOTP6",
+    "nome": "4x Sensor magnético",
+    "descricao": "4 sondas, 4 imãs c/ fita, cabo RJ11 (?)",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP6.jpg"
+  },
+  "IOTP7": {
+    "id": "IOTP7",
+    "nome": "3x Sensor temperatura",
+    "descricao": "3 sondas, cabo RJ11 (?)",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP7.jpg"
+  },
+  "IOTP8": {
+    "id": "IOTP8",
+    "nome": "ITP 111",
+    "descricao": "2 un. Fotocélula Khomp",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP8.jpg"
+  },
+  "IOTP9": {
+    "id": "IOTP9",
+    "nome": "HC-SR04",
+    "descricao": "Sensor ultrassom (distância)",
+    "categoria": "Sensores",
+    "status": "manutencao",
+    "responsavel": "",
+    "observacao": "Precisa ser testado antes de emprestar",
+    "imagem": "IOTP9.jpg"
+  },
+  "IOTC0": {
+    "id": "IOTC0",
+    "nome": "Antena + cabo",
+    "descricao": "cabo pigtail conector RP-SMA",
+    "categoria": "Conectividade",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTC0.jpg"
+  },
+  "IOTC1": {
+    "id": "IOTC1",
+    "nome": "Cabo micro usb",
+    "descricao": "branco",
+    "categoria": "Conectividade",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTC1.jpg"
+  },
+  "IOTC2": {
+    "id": "IOTC2",
+    "nome": "Antena",
+    "descricao": "2 un. mini antena",
+    "categoria": "Conectividade",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTC2.jpg"
+  },
+  "IOTC3": {
+    "id": "IOTC3",
+    "nome": "Cartão de memória microsd",
+    "descricao": "SanDisk Ultra 64gb MicroSDXC",
+    "categoria": "Conectividade",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTC3.jpg"
+  },
+  "IOTC4": {
+    "id": "IOTC4",
+    "nome": "Cartão com adaptador",
+    "descricao": "Kit Sandisk Ultra 64gb SDXC",
+    "categoria": "Conectividade",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTC4.jpg"
+  },
+  "IOTC5": {
+    "id": "IOTC5",
+    "nome": "Cabo HDMI to Micro HDMI",
+    "descricao": "",
+    "categoria": "Conectividade",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTC5.jpg"
+  },
+  "IOTC6": {
+    "id": "IOTC6",
+    "nome": "Cabo HDMI to Micro HDMI",
+    "descricao": "",
+    "categoria": "Conectividade",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTC6.jpg"
+  },
+  "IOTEQP0": {
+    "id": "IOTEQP0",
+    "nome": "Echo Dot Alexa",
+    "descricao": "DSN: G0922J064325Q0D",
+    "categoria": "Equipamentos",
+    "status": "emprestado",
+    "responsavel": "Thomaz",
+    "observacao": "",
+    "imagem": "IOTEQP0.jpg"
+  },
+  "IOTEQP1": {
+    "id": "IOTEQP1",
+    "nome": "Echo Dot Alexa",
+    "descricao": "DSN: G0922J0643250Q6H",
+    "categoria": "Equipamentos",
+    "status": "indisponivel",
+    "responsavel": "",
+    "observacao": "Em uso no Liotse",
+    "imagem": "IOTEQP1.jpg"
+  },
+  "IOTEQP2": {
+    "id": "IOTEQP2",
+    "nome": "Echo Dot Alexa",
+    "descricao": "DSN: G0922J0643250RC6",
+    "categoria": "Equipamentos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTEQP2.jpg"
+  }
+}

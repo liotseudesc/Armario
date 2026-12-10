@@ -92,7 +92,12 @@ git add dados imagens && git commit -m "Atualiza inventário" && git push
 ```
 
 Depois, no painel: **Inventário → Sincronizar agora**. Itens novos entram; nos existentes só
-nome, descrição, categoria e foto mudam (empréstimos em andamento são preservados).
+categoria e foto mudam (e a descrição, se estiver vazia). Nome, status e empréstimos ficam como estão.
+
+> ⚠️ **A numeração da planilha não é a das etiquetas coladas nos itens.** Quem manda é a
+> etiqueta (é ela que está no banco). O arquivo `dados/mapa_etiquetas.json` liga cada ID de
+> etiqueta à linha da planilha de onde vêm descrição, categoria e foto. Para um item novo,
+> acrescente uma linha nesse mapa antes de rodar o script.
 
 A importação lê as fotos que estão **dentro das células** da coluna "Imagem" e entende as
 anotações da planilha:

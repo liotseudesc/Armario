@@ -10,8 +10,12 @@ célula (vm) -> metadata -> richValue -> relationship -> xl/media/imageN.
 Uso:
     python scripts/importar_planilha.py caminho/para/material.xlsx
 
+A numeração da planilha NÃO é a das etiquetas coladas nos itens. O arquivo
+dados/mapa_etiquetas.json diz, para cada ID de etiqueta, de qual linha da
+planilha vêm descrição, categoria e foto. Item novo: acrescente no mapa.
+
 Rode de novo sempre que a planilha mudar e depois use o botão
-"Sincronizar com a planilha" no painel admin (aba Inventário).
+"Sincronizar" no painel admin (aba Inventário).
 """
 import argparse
 import io
@@ -117,9 +121,34 @@ def foto_quadrada(img: Image.Image) -> Image.Image:
     return ImageOps.pad(img, (LADO_MAX_FOTO, LADO_MAX_FOTO), color=(240, 242, 246))
 
 
-def salvar_foto(z, caminho_zip, destino: Path):
+def ler_foto(z, caminho_zip) -> bytes:
     img = foto_quadrada(Image.open(io.BytesIO(z.read(caminho_zip))))
-    img.save(destino, "JPEG", quality=78, optimize=True)
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=78, optimize=True)
+    return buf.getvalue()
+
+
+def aplicar_mapa(itens: dict, fotos: dict, mapa: dict):
+    """Troca a numeração da planilha pela das etiquetas físicas (dados/mapa_etiquetas.json)."""
+    saida, fotos_saida = {}, {}
+    for id_etq, m in mapa.items():
+        if id_etq.startswith("_"):
+            continue
+        base = itens.get(m["planilha"])
+        if not base:
+            print(f"  ⚠️  {id_etq}: linha {m['planilha']} não existe na planilha")
+            continue
+        item = dict(base, id=id_etq, nome=m.get("nome", base["nome"]),
+                    descricao=m.get("descricao", base["descricao"]), imagem="")
+        if m["planilha"] in fotos:
+            item["imagem"] = f"{id_etq}.jpg"
+            fotos_saida[id_etq] = fotos[m["planilha"]]
+        saida[id_etq] = item
+    usados = {m["planilha"] for k, m in mapa.items() if not k.startswith("_")}
+    sobra = [f"{i} ({it['nome']})" for i, it in itens.items() if i not in usados]
+    if sobra:
+        print("  Linhas da planilha sem etiqueta (não entram): " + ", ".join(sobra))
+    return saida, fotos_saida
 
 
 def importar(caminho_xlsx: Path, raiz: Path):
@@ -128,8 +157,7 @@ def importar(caminho_xlsx: Path, raiz: Path):
     z = zipfile.ZipFile(caminho_xlsx)
     fotos = mapa_imagens_por_celula(z)
 
-    pasta_img = raiz / "imagens"
-    pasta_img.mkdir(exist_ok=True)
+    bytes_fotos = {}
 
     # Cada bloco de categoria começa numa linha de título (nome da categoria)
     # seguida de uma linha "ID | Produto | Descricao | Imagem".
@@ -163,11 +191,22 @@ def importar(caminho_xlsx: Path, raiz: Path):
                 }
                 ref_foto = ws.cell(r, col + 3).coordinate
                 if ref_foto in fotos:
-                    arq = f"{id_item}.jpg"
-                    salvar_foto(z, fotos[ref_foto], pasta_img / arq)
-                    item["imagem"] = arq
+                    bytes_fotos[id_item] = ler_foto(z, fotos[ref_foto])
+                    item["imagem"] = f"{id_item}.jpg"
                 itens[id_item] = item
             r += 1
+
+    arq_mapa = raiz / "dados" / "mapa_etiquetas.json"
+    if arq_mapa.exists():
+        print("Usando dados/mapa_etiquetas.json (numeração das etiquetas).")
+        itens, bytes_fotos = aplicar_mapa(itens, bytes_fotos, json.loads(arq_mapa.read_text(encoding="utf-8")))
+
+    pasta_img = raiz / "imagens"
+    pasta_img.mkdir(exist_ok=True)
+    for antigo in pasta_img.glob("*.jpg"):
+        antigo.unlink()
+    for id_item, dados_foto in bytes_fotos.items():
+        (pasta_img / f"{id_item}.jpg").write_bytes(dados_foto)
 
     (raiz / "dados").mkdir(exist_ok=True)
     saida = raiz / "dados" / "inventario_inicial.json"

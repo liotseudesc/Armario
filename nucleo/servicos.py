@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from .config import (CATEGORIAS, FUSO, ITEM_DISPONIVEL, ITEM_EMPRESTADO,
-                     ITEM_MANUTENCAO, PED_APROVADO, PED_CANCELADO,
+                     ITEM_INDISPONIVEL, ITEM_MANUTENCAO, PED_APROVADO, PED_CANCELADO,
                      PED_DEVOLVIDO, PED_PENDENTE, PED_RECUSADO,
                      PRAZO_MAXIMO_DIAS)
 
@@ -53,12 +53,32 @@ def _norm(txt: str) -> str:
 
 
 # ---------------------------------------------------------------- inventário
+def _como_dict(valor) -> dict:
+    """O Firebase devolve lista quando as chaves são 0, 1, 2...; normaliza para dict."""
+    if isinstance(valor, list):
+        return {str(i): v for i, v in enumerate(valor) if v is not None}
+    return valor if isinstance(valor, dict) else {}
+
+
 def carregar_inventario(banco) -> dict:
-    return banco.get("inventario") or {}
+    """Garante os campos mínimos mesmo em itens antigos, gravados pela versão anterior do app."""
+    inv = {}
+    for chave, item in _como_dict(banco.get("inventario")).items():
+        if not isinstance(item, dict):
+            continue
+        item = dict(item, id=chave)
+        item.setdefault("nome", chave)
+        if item.get("status") not in (ITEM_DISPONIVEL, ITEM_EMPRESTADO, ITEM_MANUTENCAO, ITEM_INDISPONIVEL):
+            item["status"] = ITEM_DISPONIVEL
+        inv[chave] = item
+    return inv
 
 
 def carregar_solicitacoes(banco) -> dict:
-    return banco.get("solicitacoes") or {}
+    """Ignora pedidos no formato antigo (sem protocolo/status)."""
+    return {k: s for k, s in _como_dict(banco.get("solicitacoes")).items()
+            if isinstance(s, dict) and s.get("protocolo") == k and s.get("status")
+            and isinstance(s.get("itens"), list)}
 
 
 def itens_em_analise(solicitacoes: dict) -> dict:

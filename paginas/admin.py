@@ -141,7 +141,7 @@ with aba_ativos:
             itens_p = st.multiselect("Itens", livres, format_func=rotulo)
             c1, c2 = st.columns(2)
             nome_p = c1.text_input("Nome *")
-            mat_p = c2.text_input("Matrícula / SIAPE *")
+            mat_p = c2.text_input("Matrícula *")
             email_p = c1.text_input("E-mail")
             tel_p = c2.text_input("Telefone")
             vinc_p = c1.selectbox("Vínculo", VINCULOS)

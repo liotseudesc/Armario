@@ -32,7 +32,7 @@ def formulario_pedido():
     with st.form("form_pedido", border=False):
         c1, c2 = st.columns(2)
         nome = c1.text_input("Nome completo *")
-        matricula = c2.text_input("Matrícula (ou SIAPE) *",
+        matricula = c2.text_input("Matrícula *",
                                   help="Vai servir, junto com o protocolo, para você acompanhar o pedido.")
         email = c1.text_input("E-mail *", placeholder="voce@edu.udesc.br")
         telefone = c2.text_input("Telefone / WhatsApp", placeholder="(47) 9 9999-9999")

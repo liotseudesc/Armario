@@ -130,3 +130,20 @@ def test_senha():
     assert autenticar(admins, "Bolsista ", "s3nha")["nome"] == "Clidenor"
     assert autenticar(admins, "bolsista", "errada") is None
     assert autenticar(admins, "ninguem", "s3nha") is None
+
+
+def test_dados_da_versao_antiga(tmp_path):
+    """O Firebase já tinha dados do app antigo: não pode quebrar."""
+    b = BancoLocal(tmp_path / "antigo.json")
+    b.set("inventario", {"IOTM0": {"nome": "ESP32", "satus": "x", "conferido": True},
+                         "abc": {"status": "emprestado", "responsavel": "Leo"}})
+    b.set("solicitacoes", {"-Nxyz": {"aluno": "Fulano", "cpf": "1", "status_pedido": "pendente",
+                                     "id_item": "IOTM0"}})
+    inv = sv.carregar_inventario(b)
+    assert inv["abc"]["nome"] == "abc" and inv["IOTM0"]["status"] == ITEM_DISPONIVEL
+    assert sv.carregar_solicitacoes(b) == {}
+    itens = json.loads((RAIZ / "dados" / "inventario_inicial.json").read_text(encoding="utf-8"))
+    sv.sincronizar_inventario(b, itens)
+    assert sv.carregar_inventario(b)["IOTM0"]["categoria"] == "Módulos"
+    prot = sv.criar_solicitacao(b, ["IOTM0"], dados_pessoa())
+    sv.aprovar(b, prot, "B")

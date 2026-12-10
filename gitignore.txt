@@ -1,0 +1,17 @@
+# ===== NUNCA subir para o GitHub =====
+.streamlit/secrets.toml
+*firebase-adminsdk*.json
+*-chave*.json
+chaves/
+.env
+
+# banco de teste local e arquivos gerados
+dados/banco_local.json
+dados/*.tmp
+etiquetas.pdf
+*.xlsx
+
+__pycache__/
+.pytest_cache/
+.venv/
+venv/

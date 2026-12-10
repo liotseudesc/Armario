@@ -204,8 +204,9 @@ with aba_ativos:
 with aba_inv:
     with st.expander("📥 Carregar / sincronizar itens da planilha", expanded=not inventario):
         st.write("Usa o arquivo `dados/inventario_inicial.json` (gerado por "
-                 "`scripts/importar_planilha.py`). Itens novos são adicionados; nos existentes, "
-                 "só nome, descrição, categoria e foto são atualizados — status e empréstimos ficam como estão.")
+                 "`scripts/importar_planilha.py` com a numeração das etiquetas). Itens novos são "
+                 "adicionados; nos que já existem, só a **categoria** e a **foto** são atualizadas "
+                 "(e a descrição, se estiver vazia). Nome, status e empréstimos ficam como estão.")
         if st.button("Sincronizar agora", type="primary"):
             import json
             dados = json.loads((ui.RAIZ / "dados" / "inventario_inicial.json").read_text(encoding="utf-8"))

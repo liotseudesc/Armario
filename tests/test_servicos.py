@@ -76,7 +76,7 @@ def test_validacoes(banco):
     with pytest.raises(sv.ErroRegra):
         sv.criar_solicitacao(banco, [], dados_pessoa())
     with pytest.raises(sv.ErroRegra):
-        sv.criar_solicitacao(banco, ["IOTM7"], dados_pessoa())  # emprestado ao Leo na planilha
+        sv.criar_solicitacao(banco, ["IOTM9"], dados_pessoa())  # emprestado ao Leo na planilha
     with pytest.raises(sv.ErroRegra):
         sv.criar_solicitacao(banco, ["IOTM1"], dados_pessoa(email="sem-arroba"))
     with pytest.raises(sv.ErroRegra):
@@ -87,15 +87,15 @@ def test_presencial_e_liberar(banco):
     prot = sv.emprestimo_presencial(banco, ["IOTC1"], {"nome": "Beto", "matricula": "1",
                                     "data_devolucao": sv.hoje()}, "Bolsista")
     assert banco.get(f"solicitacoes/{prot}/status") == PED_APROVADO
-    sv.liberar_item(banco, "IOTM7", "Bolsista")  # o do Leo, sem pedido no sistema
-    assert sv.carregar_inventario(banco)["IOTM7"]["status"] == ITEM_DISPONIVEL
+    sv.liberar_item(banco, "IOTM9", "Bolsista")  # o do Leo, sem pedido no sistema
+    assert sv.carregar_inventario(banco)["IOTM9"]["status"] == ITEM_DISPONIVEL
     with pytest.raises(sv.ErroRegra):
         sv.liberar_item(banco, "IOTC1", "Bolsista")  # tem pedido: devolve pelo pedido
 
 
 def test_proximo_id_nao_confunde_prefixos(banco):
     inv = sv.carregar_inventario(banco)
-    assert sv.proximo_id(inv, "Sensores") == "IOTP10"
+    assert sv.proximo_id(inv, "Sensores") == "IOTP9"
     assert sv.proximo_id(inv, "Potência") == "IOTPOT8"
     assert sv.proximo_id(inv, "Atuadores") == "IOTA0"
 
@@ -109,8 +109,8 @@ def test_conferencia(banco):
     rel = sv.finalizar_conferencia(banco, "Bolsista")
     assert rel["encontrados"] == 2
     # itens emprestados não contam como "sumidos"
-    assert "IOTM7" in [i["id"] for i in rel["fora_emprestados"]]
-    assert "IOTM7" not in [i["id"] for i in rel["faltando"]]
+    assert "IOTM9" in [i["id"] for i in rel["fora_emprestados"]]
+    assert "IOTM9" not in [i["id"] for i in rel["faltando"]]
     assert sv.conferencia_atual(banco) is None
 
 
@@ -119,9 +119,11 @@ def test_sincronizar_preserva_status(banco):
     sv.aprovar(banco, prot, "B")
     planilha = json.loads((RAIZ / "dados" / "inventario_inicial.json").read_text(encoding="utf-8"))
     planilha["IOTM1"]["nome"] = "YP-05 (novo nome)"
+    planilha["IOTM1"]["categoria"] = "Sensores"
     r = sv.sincronizar_inventario(banco, planilha)
     item = sv.carregar_inventario(banco)["IOTM1"]
-    assert r["atualizados"] == 1 and item["nome"] == "YP-05 (novo nome)"
+    assert r["atualizados"] == 1 and item["categoria"] == "Sensores"
+    assert item["nome"] == "YP-05"  # nome do banco é preservado
     assert item["status"] == ITEM_EMPRESTADO
 
 
@@ -135,7 +137,9 @@ def test_senha():
 def test_dados_da_versao_antiga(tmp_path):
     """O Firebase já tinha dados do app antigo: não pode quebrar."""
     b = BancoLocal(tmp_path / "antigo.json")
-    b.set("inventario", {"IOTM0": {"nome": "ESP32", "satus": "x", "conferido": True},
+    b.set("inventario", {"IOTM0": {"nome": "Esp 32 Cam", "status": "disponivel", "categoria": "modulo",
+                                   "responsavel": "liotse"},
+                         "IOTPOT1": {"nome": "Fonte", "categoria": "potencia"},
                          "abc": {"status": "emprestado", "responsavel": "Leo"}})
     b.set("solicitacoes", {"-Nxyz": {"aluno": "Fulano", "cpf": "1", "status_pedido": "pendente",
                                      "id_item": "IOTM0"}})
@@ -144,6 +148,9 @@ def test_dados_da_versao_antiga(tmp_path):
     assert sv.carregar_solicitacoes(b) == {}
     itens = json.loads((RAIZ / "dados" / "inventario_inicial.json").read_text(encoding="utf-8"))
     sv.sincronizar_inventario(b, itens)
-    assert sv.carregar_inventario(b)["IOTM0"]["categoria"] == "Módulos"
+    inv = sv.carregar_inventario(b)
+    assert inv["IOTM0"]["categoria"] == "Módulos" and inv["IOTPOT1"]["categoria"] == "Potência"
+    assert inv["IOTM0"]["nome"] == "Esp 32 Cam" and not inv["IOTM0"].get("responsavel")
+    assert inv["IOTM0"]["imagem"] == "IOTM0.jpg" and inv["abc"]["responsavel"] == "Leo"
     prot = sv.criar_solicitacao(b, ["IOTM0"], dados_pessoa())
     sv.aprovar(b, prot, "B")

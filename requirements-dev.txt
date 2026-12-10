@@ -1,0 +1,5 @@
+# só para rodar scripts/ e testes no seu PC (não precisa no Streamlit Cloud)
+-r requirements.txt
+openpyxl
+reportlab
+pytest

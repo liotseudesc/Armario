@@ -21,7 +21,7 @@
   },
   "IOTM2": {
     "id": "IOTM2",
-    "nome": "ITC100",
+    "nome": "ITC 100",
     "descricao": "Endpoint LORA",
     "categoria": "Módulos",
     "status": "disponivel",
@@ -31,8 +31,8 @@
   },
   "IOTM3": {
     "id": "IOTM3",
-    "nome": "FRDM Freescale KL25Z",
-    "descricao": "3 un. Microcontrolador freescale",
+    "nome": "FRDM Freescale KL25Z n1",
+    "descricao": "Microcontrolador Freescale",
     "categoria": "Módulos",
     "status": "disponivel",
     "responsavel": "",
@@ -41,8 +41,8 @@
   },
   "IOTM4": {
     "id": "IOTM4",
-    "nome": "NIT 21 LI",
-    "descricao": "Endpoint LORA",
+    "nome": "FRDM Freescale KL25Z n2",
+    "descricao": "Microcontrolador Freescale",
     "categoria": "Módulos",
     "status": "disponivel",
     "responsavel": "",
@@ -51,8 +51,8 @@
   },
   "IOTM5": {
     "id": "IOTM5",
-    "nome": "Raspberry Pi 4 Computer n°1",
-    "descricao": "8gb",
+    "nome": "FRDM Freescale KL25Z n3",
+    "descricao": "Microcontrolador Freescale",
     "categoria": "Módulos",
     "status": "disponivel",
     "responsavel": "",
@@ -61,8 +61,8 @@
   },
   "IOTM6": {
     "id": "IOTM6",
-    "nome": "Raspberry Pi 4 Computer n°2",
-    "descricao": "8gb",
+    "nome": "NIT 21 LI",
+    "descricao": "Endpoint LORA",
     "categoria": "Módulos",
     "status": "disponivel",
     "responsavel": "",
@@ -71,18 +71,18 @@
   },
   "IOTM7": {
     "id": "IOTM7",
-    "nome": "Raspberry Pi 4 Computer n°3",
-    "descricao": "4gb",
+    "nome": "Raspberry Pi 4 Computer n1",
+    "descricao": "8gb",
     "categoria": "Módulos",
-    "status": "emprestado",
-    "responsavel": "Leo",
+    "status": "disponivel",
+    "responsavel": "",
     "observacao": "",
-    "imagem": ""
+    "imagem": "IOTM7.jpg"
   },
   "IOTM8": {
     "id": "IOTM8",
-    "nome": "Raspberry Pi 5 n°4",
-    "descricao": "4Gb Ram",
+    "nome": "Raspberry Pi 4 Computer n2",
+    "descricao": "8gb",
     "categoria": "Módulos",
     "status": "disponivel",
     "responsavel": "",
@@ -91,28 +91,28 @@
   },
   "IOTM9": {
     "id": "IOTM9",
-    "nome": "Raspberry Pi 5 n°5",
+    "nome": "Raspberry Pi 4 Computer n3",
+    "descricao": "4gb",
+    "categoria": "Módulos",
+    "status": "emprestado",
+    "responsavel": "Leo",
+    "observacao": "",
+    "imagem": ""
+  },
+  "IOTM10": {
+    "id": "IOTM10",
+    "nome": "Raspberry Pi 5 Computer n4",
     "descricao": "4Gb Ram",
     "categoria": "Módulos",
     "status": "disponivel",
     "responsavel": "",
     "observacao": "",
-    "imagem": "IOTM9.jpg"
-  },
-  "IOTM10": {
-    "id": "IOTM10",
-    "nome": "Raspberry Pi 4 Computer n°6",
-    "descricao": "8gb",
-    "categoria": "Módulos",
-    "status": "indisponivel",
-    "responsavel": "",
-    "observacao": "Conferir: a planilha marca este item como '(emprestada?)'",
     "imagem": "IOTM10.jpg"
   },
   "IOTM11": {
     "id": "IOTM11",
-    "nome": "Módulo Display n°1",
-    "descricao": "HDMI, 7\" , JRP7007",
+    "nome": "Raspberry Pi 5 Computer n5",
+    "descricao": "4Gb Ram",
     "categoria": "Módulos",
     "status": "disponivel",
     "responsavel": "",
@@ -121,17 +121,127 @@
   },
   "IOTM12": {
     "id": "IOTM12",
-    "nome": "Módulo Display n°2",
+    "nome": "Raspberry Pi 4 Computer n6",
+    "descricao": "8gb",
+    "categoria": "Módulos",
+    "status": "indisponivel",
+    "responsavel": "",
+    "observacao": "Conferir: a planilha marca este item como '(emprestada?)'",
+    "imagem": "IOTM12.jpg"
+  },
+  "IOTM13": {
+    "id": "IOTM13",
+    "nome": "Módulo Display n1",
+    "descricao": "HDMI, 7\" , JRP7007",
+    "categoria": "Módulos",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTM13.jpg"
+  },
+  "IOTM14": {
+    "id": "IOTM14",
+    "nome": "Módulo Display n2",
     "descricao": "HDMI, 7\" , JRP7007",
     "categoria": "Módulos",
     "status": "emprestado",
     "responsavel": "Leo",
     "observacao": "",
-    "imagem": "IOTM12.jpg"
+    "imagem": "IOTM14.jpg"
+  },
+  "IOTP0": {
+    "id": "IOTP0",
+    "nome": "Módulo para GPS",
+    "descricao": "módulo para GPS",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP0.jpg"
+  },
+  "IOTP1": {
+    "id": "IOTP1",
+    "nome": "Sensor de Temp e Umidade",
+    "descricao": "sensor de temperatura e umidade",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP1.jpg"
+  },
+  "IOTP2": {
+    "id": "IOTP2",
+    "nome": "Sensor de Temp e Umidade",
+    "descricao": "sensor de temperatura e umidade",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP2.jpg"
+  },
+  "IOTP3": {
+    "id": "IOTP3",
+    "nome": "Acelerômetro e Giroscópio",
+    "descricao": "Acelerômetro e Giroscópio 3 Eixos",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP3.jpg"
+  },
+  "IOTP4": {
+    "id": "IOTP4",
+    "nome": "Acelerômetro e Giroscópio",
+    "descricao": "Acelerômetro e Giroscópio 3 Eixos",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP4.jpg"
+  },
+  "IOTP5": {
+    "id": "IOTP5",
+    "nome": "Sensor de Temp e Umidade",
+    "descricao": "sensor de temperatura e umidade",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP5.jpg"
+  },
+  "IOTP6": {
+    "id": "IOTP6",
+    "nome": "Fotocélula Khomp",
+    "descricao": "ITP 111",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP6.jpg"
+  },
+  "IOTP7": {
+    "id": "IOTP7",
+    "nome": "Fotocélula Khomp",
+    "descricao": "ITP 111",
+    "categoria": "Sensores",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTP7.jpg"
+  },
+  "IOTP8": {
+    "id": "IOTP8",
+    "nome": "Sensor Ultrassom",
+    "descricao": "Sensor ultrassom (distância)",
+    "categoria": "Sensores",
+    "status": "manutencao",
+    "responsavel": "",
+    "observacao": "Precisa ser testado antes de emprestar",
+    "imagem": "IOTP8.jpg"
   },
   "IOTPOT0": {
     "id": "IOTPOT0",
-    "nome": "Step Down 6/24 ~ 5V 3A",
+    "nome": "Conversor Step Down",
     "descricao": "Conversor step down",
     "categoria": "Potência",
     "status": "disponivel",
@@ -141,7 +251,7 @@
   },
   "IOTPOT1": {
     "id": "IOTPOT1",
-    "nome": "Fonte End point",
+    "nome": "Fonte End Point",
     "descricao": "6-9V 2A // 9-12  1,5A 110/240V",
     "categoria": "Potência",
     "status": "disponivel",
@@ -151,7 +261,7 @@
   },
   "IOTPOT2": {
     "id": "IOTPOT2",
-    "nome": "Fonte End point",
+    "nome": "Fonte End Point",
     "descricao": "6-9V 2A // 9-12  1,5A 110/240V",
     "categoria": "Potência",
     "status": "disponivel",
@@ -191,7 +301,7 @@
   },
   "IOTPOT6": {
     "id": "IOTPOT6",
-    "nome": "Fonte Rasp 5 n°1",
+    "nome": "Fonte Rasp 5 n1",
     "descricao": "27W bi volt (padrao US)",
     "categoria": "Potência",
     "status": "disponivel",
@@ -201,7 +311,7 @@
   },
   "IOTPOT7": {
     "id": "IOTPOT7",
-    "nome": "Fonte Rasp 5 n°2",
+    "nome": "Fonte Rasp 5 n2",
     "descricao": "27W bi volt (padrao US)",
     "categoria": "Potência",
     "status": "disponivel",
@@ -209,109 +319,9 @@
     "observacao": "",
     "imagem": "IOTPOT7.jpg"
   },
-  "IOTP0": {
-    "id": "IOTP0",
-    "nome": "GY-NEO6MV2 + antena",
-    "descricao": "módulo para GPS",
-    "categoria": "Sensores",
-    "status": "disponivel",
-    "responsavel": "",
-    "observacao": "",
-    "imagem": "IOTP0.jpg"
-  },
-  "IOTP1": {
-    "id": "IOTP1",
-    "nome": "HDC1080",
-    "descricao": "sensor de temperatura e umidade",
-    "categoria": "Sensores",
-    "status": "disponivel",
-    "responsavel": "",
-    "observacao": "",
-    "imagem": "IOTP1.jpg"
-  },
-  "IOTP2": {
-    "id": "IOTP2",
-    "nome": "HDC1080",
-    "descricao": "sensor de temperatura e umidade",
-    "categoria": "Sensores",
-    "status": "disponivel",
-    "responsavel": "",
-    "observacao": "",
-    "imagem": "IOTP2.jpg"
-  },
-  "IOTP3": {
-    "id": "IOTP3",
-    "nome": "MPU-6050",
-    "descricao": "Acelerômetro e Giroscópio 3 Eixos",
-    "categoria": "Sensores",
-    "status": "disponivel",
-    "responsavel": "",
-    "observacao": "",
-    "imagem": "IOTP3.jpg"
-  },
-  "IOTP4": {
-    "id": "IOTP4",
-    "nome": "MPU-6051",
-    "descricao": "Acelerômetro e Giroscópio 3 Eixos",
-    "categoria": "Sensores",
-    "status": "disponivel",
-    "responsavel": "",
-    "observacao": "",
-    "imagem": "IOTP4.jpg"
-  },
-  "IOTP5": {
-    "id": "IOTP5",
-    "nome": "EM THW100",
-    "descricao": "sensor de temperatura e umidade",
-    "categoria": "Sensores",
-    "status": "disponivel",
-    "responsavel": "",
-    "observacao": "",
-    "imagem": "IOTP5.jpg"
-  },
-  "IOTP6": {
-    "id": "IOTP6",
-    "nome": "4x Sensor magnético",
-    "descricao": "4 sondas, 4 imãs c/ fita, cabo RJ11 (?)",
-    "categoria": "Sensores",
-    "status": "disponivel",
-    "responsavel": "",
-    "observacao": "",
-    "imagem": "IOTP6.jpg"
-  },
-  "IOTP7": {
-    "id": "IOTP7",
-    "nome": "3x Sensor temperatura",
-    "descricao": "3 sondas, cabo RJ11 (?)",
-    "categoria": "Sensores",
-    "status": "disponivel",
-    "responsavel": "",
-    "observacao": "",
-    "imagem": "IOTP7.jpg"
-  },
-  "IOTP8": {
-    "id": "IOTP8",
-    "nome": "ITP 111",
-    "descricao": "2 un. Fotocélula Khomp",
-    "categoria": "Sensores",
-    "status": "disponivel",
-    "responsavel": "",
-    "observacao": "",
-    "imagem": "IOTP8.jpg"
-  },
-  "IOTP9": {
-    "id": "IOTP9",
-    "nome": "HC-SR04",
-    "descricao": "Sensor ultrassom (distância)",
-    "categoria": "Sensores",
-    "status": "manutencao",
-    "responsavel": "",
-    "observacao": "Precisa ser testado antes de emprestar",
-    "imagem": "IOTP9.jpg"
-  },
   "IOTC0": {
     "id": "IOTC0",
-    "nome": "Antena + cabo",
+    "nome": "Cabo pigtail",
     "descricao": "cabo pigtail conector RP-SMA",
     "categoria": "Conectividade",
     "status": "disponivel",
@@ -321,7 +331,7 @@
   },
   "IOTC1": {
     "id": "IOTC1",
-    "nome": "Cabo micro usb",
+    "nome": "Cabo micro USB",
     "descricao": "branco",
     "categoria": "Conectividade",
     "status": "disponivel",
@@ -332,7 +342,7 @@
   "IOTC2": {
     "id": "IOTC2",
     "nome": "Antena",
-    "descricao": "2 un. mini antena",
+    "descricao": "Mini antena",
     "categoria": "Conectividade",
     "status": "disponivel",
     "responsavel": "",
@@ -341,8 +351,8 @@
   },
   "IOTC3": {
     "id": "IOTC3",
-    "nome": "Cartão de memória microsd",
-    "descricao": "SanDisk Ultra 64gb MicroSDXC",
+    "nome": "Antena",
+    "descricao": "Mini antena",
     "categoria": "Conectividade",
     "status": "disponivel",
     "responsavel": "",
@@ -351,8 +361,8 @@
   },
   "IOTC4": {
     "id": "IOTC4",
-    "nome": "Cartão com adaptador",
-    "descricao": "Kit Sandisk Ultra 64gb SDXC",
+    "nome": "Cartão de memória microSD",
+    "descricao": "SanDisk Ultra 64gb MicroSDXC",
     "categoria": "Conectividade",
     "status": "disponivel",
     "responsavel": "",
@@ -361,8 +371,8 @@
   },
   "IOTC5": {
     "id": "IOTC5",
-    "nome": "Cabo HDMI to Micro HDMI",
-    "descricao": "",
+    "nome": "Cartão com adaptador",
+    "descricao": "Kit Sandisk Ultra 64gb SDXC",
     "categoria": "Conectividade",
     "status": "disponivel",
     "responsavel": "",
@@ -379,9 +389,19 @@
     "observacao": "",
     "imagem": "IOTC6.jpg"
   },
+  "IOTC7": {
+    "id": "IOTC7",
+    "nome": "Cabo HDMI to Micro HDMI",
+    "descricao": "",
+    "categoria": "Conectividade",
+    "status": "disponivel",
+    "responsavel": "",
+    "observacao": "",
+    "imagem": "IOTC7.jpg"
+  },
   "IOTEQP0": {
     "id": "IOTEQP0",
-    "nome": "Echo Dot Alexa",
+    "nome": "Echo Dot",
     "descricao": "DSN: G0922J064325Q0D",
     "categoria": "Equipamentos",
     "status": "emprestado",
@@ -391,7 +411,7 @@
   },
   "IOTEQP1": {
     "id": "IOTEQP1",
-    "nome": "Echo Dot Alexa",
+    "nome": "Echo Dot",
     "descricao": "DSN: G0922J0643250Q6H",
     "categoria": "Equipamentos",
     "status": "indisponivel",
@@ -401,7 +421,7 @@
   },
   "IOTEQP2": {
     "id": "IOTEQP2",
-    "nome": "Echo Dot Alexa",
+    "nome": "Echo Dot",
     "descricao": "DSN: G0922J0643250RC6",
     "categoria": "Equipamentos",
     "status": "disponivel",
